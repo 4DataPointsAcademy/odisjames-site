@@ -16,7 +16,7 @@ if(H){var v=$('video',H),T1=+H.dataset.today;
 // sentence that lights up word by word
 var say=$('.say'),ws=[];if(say&&!RM){say.innerHTML=say.innerHTML.split(/\s+/).map(function(w){return'<span>'+w+'</span>'}).join(' ');ws=$$('span',say)}
 function lit(){if(!ws.length)return;var r=say.getBoundingClientRect(),p=(innerHeight*.88-r.top)/(r.height+innerHeight*.28),n=p*ws.length;ws.forEach(function(w,i){w.style.setProperty('--o',i<n?1:.32)})}
-var Y=$('.yr div'),L=$$('.rooms li');function yr(){if(!Y)return;var c=L[0];L.forEach(function(l){if(l.getBoundingClientRect().top<innerHeight*.62)c=l});if(Y.textContent!=c.dataset.y){Y.textContent=c.dataset.y;Y.classList.remove('go');void Y.offsetWidth;Y.classList.add('go')}}
+var Y=$('.yr div'),L=$$('.rooms li'),F=$$('.yr figure'),zi=1;function yr(){if(!Y)return;var c=0;L.forEach(function(l,i){if(l.getBoundingClientRect().top<innerHeight*.62)c=i});if(Y.textContent!=L[c].dataset.y){Y.textContent=L[c].dataset.y;Y.classList.remove('go');void Y.offsetWidth;Y.classList.add('go');F.forEach(function(f){f.classList.remove('in')});void F[c].offsetWidth;F[c].style.zIndex=++zi;Y.style.zIndex=zi+1;F[c].classList.add('in')}}
 // sections slide over the one before; the door opens onto the room
 var S=RM?[]:$$('.stack>*'),door=RM?null:$('.door'),px=RM?[]:$$('.ph .im,.cta .im'),ph=RM?null:$('main>.ph:first-child'),vis=true;
 function size(){var h=innerHeight;S.forEach(function(e){e.style.setProperty('--st',Math.min(0,h-e.offsetHeight)+'px')})}
