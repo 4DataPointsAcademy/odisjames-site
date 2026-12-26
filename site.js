@@ -35,6 +35,5 @@ function wire(f,kind){if(!f)return;var ok=$('.ok',f),b=$('button',f),lb=b.textCo
  b.disabled=true;b.textContent='Sending';var data={};new FormData(f).forEach(function(v,k){data[k]=v});data.kind=kind;data.page=location.pathname;
  fetch(U,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||!j.ok)throw new Error(j.message||'That didn’t go through.')})}).then(function(){f.reset();b.textContent='Sent';ok.hidden=false;ok.textContent=f.dataset.ok}).catch(function(x){b.disabled=false;b.textContent=lb;ok.hidden=false;ok.textContent=(x.message||'That didn’t go through.')+' You can also email info@4datapoints.com or call 702-710-8030.'})})}
 wire(form,'inquiry');wire($('#subscribe'),'subscribe');
-var rq=form&&form.request;if(rq){var tr=function(){form.travel.closest('label').hidden=rq.value=='Podcast or interview'};rq.addEventListener('change',tr);tr()}
 var ci=$('#copy');if(ci)ci.onclick=function(){navigator.clipboard.writeText($('#intro').innerText).then(function(){ci.textContent='Copied'})};
 })();
