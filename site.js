@@ -1,0 +1,29 @@
+(function(){var d=document,$=function(s,r){return(r||d).querySelector(s)},$$=function(s,r){return[].slice.call((r||d).querySelectorAll(s))};
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,PV=d.documentElement.dataset.preview;
+var old={speaking:'speaking/',book:'speaking/#book',podcasts:'podcasts/',introduction:'podcasts/#introduction',blog:'blog/',books:'books/',history:'about/',credentials:'about/#qualifications','four-questions':'blog/four-questions/','no-guardrails':'blog/no-guardrails/','borrowed-time':'blog/borrowed-time/'}[location.hash.slice(1)];
+if($('.hero')&&old&&!PV){location.replace('/'+old);return}
+var nav=$('.nav'),mb=$('.mb');mb.onclick=function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';d.body.style.overflow=o?'hidden':''};
+d.addEventListener('keydown',function(e){if(e.key=='Escape'&&nav.classList.contains('open')){mb.click();mb.focus()}});
+$$('.nav a').forEach(function(a){a.addEventListener('click',function(){if(nav.classList.contains('open'))mb.click()})});
+var bar=$('.bar'),form=$('#inquiry'),H=$('.hero');
+function onS(){var y=scrollY;nav.classList.toggle('on',y>40);var f=form&&form.getBoundingClientRect(),inF=f&&f.top<innerHeight&&f.bottom>0;bar.classList.toggle('on',y>innerHeight*.8&&!inF);lit();yr()}
+// hero film: the boy once, then today, which repeats
+if(H){var v=$('video',H),T1=+H.dataset.today;
+ if(RM){H.classList.add('s2','end')}else{var port=matchMedia('(max-aspect-ratio: 1/1)').matches;if(port)v.poster=v.dataset.pp;v.src=port?v.dataset.p:v.dataset.d;v.muted=true;var l=$('.lp',H);l.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});
+ v.addEventListener('timeupdate',function(){if(v.currentTime>=T1&&!H.classList.contains('s2')){H.classList.add('s2');l.src=port?l.dataset.p:l.dataset.d;l.preload='auto';l.load()}});v.addEventListener('ended',function(){l.addEventListener('playing',function(){l.classList.add('on')});l.play().catch(function(){})});
+ setTimeout(function(){if(v.currentTime<.1)H.classList.add('s2','end')},6000);v.addEventListener('playing',function(){H.classList.remove('end')})}}
+// sentence that lights up word by word
+var say=$('.say'),ws=[];if(say&&!RM){say.innerHTML=say.innerHTML.split(/\s+/).map(function(w){return'<span>'+w+'</span>'}).join(' ');ws=$$('span',say)}
+function lit(){if(!ws.length)return;var r=say.getBoundingClientRect(),p=(innerHeight*.88-r.top)/(r.height+innerHeight*.28),n=p*ws.length;ws.forEach(function(w,i){w.style.setProperty('--o',i<n?1:.32)})}
+var Y=$('.yr div'),L=$$('.rooms li');function yr(){if(!Y)return;var c=L[0];L.forEach(function(l){if(l.getBoundingClientRect().top<innerHeight*.5)c=l});if(Y.textContent!=c.dataset.y)Y.textContent=c.dataset.y}
+addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);onS();
+var U='https://qqiqvxtbeswxnzqxcrye.supabase.co/functions/v1/odis-site';
+function wire(f,kind){if(!f)return;var ok=$('.ok',f),b=$('button',f),lb=b.textContent;
+ f.addEventListener('submit',function(e){e.preventDefault();$$('.err',f).forEach(function(x){x.remove()});var first;$$('input,select,textarea',f).forEach(function(i){i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby');var v=i.value.trim(),m='';if(i.required&&!v)m=i.dataset.m||'Please fill this in.';else if(i.type=='email'&&v&&!/^\S+@\S+\.\S{2,}$/.test(v))m='Enter a valid email, like name@company.com.';if(m){var s=d.createElement('span');s.className='err';s.id='e-'+i.name;s.textContent=m;i.after(s);i.setAttribute('aria-invalid','true');i.setAttribute('aria-describedby',s.id);first=first||i}});if(first){first.focus();return}
+ if(PV){ok.hidden=false;ok.textContent='This is a preview, so nothing was sent. The form works on the live site.';return}
+ b.disabled=true;b.textContent='Sending';var data={};new FormData(f).forEach(function(v,k){data[k]=v});data.kind=kind;data.page=location.pathname;
+ fetch(U,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||!j.ok)throw new Error(j.message||'That didn’t go through.')})}).then(function(){f.reset();b.textContent='Sent';ok.hidden=false;ok.textContent=f.dataset.ok}).catch(function(x){b.disabled=false;b.textContent=lb;ok.hidden=false;ok.textContent=(x.message||'That didn’t go through.')+' You can also email info@4datapoints.com or call 702-710-8030.'})})}
+wire(form,'inquiry');wire($('#subscribe'),'subscribe');
+var rq=form&&form.request;if(rq){var tr=function(){form.travel.closest('label').hidden=rq.value=='Podcast or interview'};rq.addEventListener('change',tr);tr()}
+var ci=$('#copy');if(ci)ci.onclick=function(){navigator.clipboard.writeText($('#intro').innerText).then(function(){ci.textContent='Copied'})};
+})();
