@@ -92,3 +92,6 @@ footer{background:var(--ink);color:var(--bone);padding-block:64px 40px}footer .g
 .qs figure{display:flex;flex-direction:column;justify-content:space-between;gap:26px;border-top:1px solid currentColor;padding-top:26px}.who{display:flex;align-items:center;gap:16px;font:500 15px/1.35 var(--d)}.who img{width:68px;height:68px;object-fit:cover;flex:none}.who b{display:block;font-weight:700;font-size:17px}.bq .who{margin-top:30px}
 @media(max-width:760px){.qs figure{gap:18px}}
 .two .who img,.who img{width:68px;height:68px}.two .who{margin-top:30px}
+/* every section is solid, so nothing shows through a pinned hero */
+main section{background-color:var(--paper)}main section.dk{background-color:var(--ink)}main section.wn{background-color:var(--walnut)}
+.mv main>.ph:first-child~section,.mv main>.ph:first-child~div{position:relative;z-index:1}
