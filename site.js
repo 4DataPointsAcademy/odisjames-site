@@ -10,8 +10,8 @@ var bar=$('.bar'),form=$('#inquiry'),H=$('.hero');
 function onS(){var y=scrollY;nav.classList.toggle('on',y>40);var f=form&&form.getBoundingClientRect(),inF=f&&f.top<innerHeight&&f.bottom>0;bar.classList.toggle('on',y>innerHeight*.8&&!inF);lit();yr();mv()}
 // hero film: the boy once, then today, which repeats
 if(H){var v=$('video',H),T1=+H.dataset.today;
- if(RM){H.classList.add('s2','end')}else{var port=matchMedia('(max-aspect-ratio: 1/1)').matches;if(port)v.poster=v.dataset.pp;v.src=port?v.dataset.p:v.dataset.d;v.muted=true;var l=$('.lp',H);l.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});
- v.addEventListener('timeupdate',function(){if(v.currentTime>=T1&&!H.classList.contains('s2')){H.classList.add('s2');l.src=port?l.dataset.p:l.dataset.d;l.preload='auto';l.load()}});v.addEventListener('ended',function(){l.addEventListener('playing',function(){l.classList.add('on')});l.play().catch(function(){})});
+ if(RM){H.classList.add('s2','end')}else{var port=matchMedia('(max-aspect-ratio: 1/1)').matches;if(port)v.poster=v.dataset.pp;v.src=port?v.dataset.p:v.dataset.d;v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});
+ v.addEventListener('timeupdate',function(){H.classList.toggle('s2',v.currentTime>=T1)});
  setTimeout(function(){if(v.currentTime<.1)H.classList.add('s2','end')},6000);v.addEventListener('playing',function(){H.classList.remove('end')})}}
 // sentence that lights up word by word
 var say=$('.say'),ws=[];if(say&&!RM){say.innerHTML=say.innerHTML.split(/\s+/).map(function(w){return'<span>'+w+'</span>'}).join(' ');ws=$$('span',say)}
@@ -24,7 +24,7 @@ function mv(){var h=innerHeight;S.forEach(function(e,i){var n=S[i+1];if(!n)retur
  if(door){var r=door.getBoundingClientRect(),q=Math.max(0,Math.min(1,-r.top/((r.height-h)*.82)));q=q*q*(3-2*q);var m=innerWidth<760;door.style.setProperty('--dx',(m?24:37)*(1-q)+'%');door.style.setProperty('--dt',(m?0:15)*(1-q)+'%');door.style.setProperty('--ds',1.18-.18*q);door.style.setProperty('--dc',Math.max(0,(q-.8)*5))}
  px.forEach(function(e){var b=e.parentNode.getBoundingClientRect();if(b.bottom>0&&b.top<h)e.style.transform='translateY('+(-b.top/h*4).toFixed(2)+'%) scale(1.06)'});
  if(ph){var y=Math.min(1,scrollY/h);$('.w',ph).style.transform='translateY('+(-y*90)+'px)';$('.im',ph).style.transform='translateY('+(-y*3)+'%) scale('+(1+.06*y)+')'}
- if(H&&!RM){var a=scrollY<h*1.15;if(a!=vis){vis=a;$$('video',H).forEach(function(v){if(!a){v.dataset.on=v.paused?'':'1';v.pause()}else if(v.dataset.on)v.play().catch(function(){})})}}}
+ if(H&&!RM){var a=scrollY<h*1.15;if(a!=vis){vis=a;$$('video',H).forEach(function(v){if(!a){v.dataset.on=v.paused?'':'1';v.pause()}else if(v.dataset.on&&!v.ended)v.play().catch(function(){})})}}}
 var tk;function onT(){if(!tk)tk=requestAnimationFrame(function(){tk=0;onS()})}
 addEventListener('scroll',onT,{passive:true});addEventListener('resize',function(){size();onT()});if(window.ResizeObserver){var ro=new ResizeObserver(function(){size();onT()});S.forEach(function(e){ro.observe(e)})}size();onS();
 var U='https://qqiqvxtbeswxnzqxcrye.supabase.co/functions/v1/odis-site';
