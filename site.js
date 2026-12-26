@@ -16,12 +16,12 @@ if(H){var v=$('video',H),T1=+H.dataset.today;
 // sentence that lights up word by word
 var say=$('.say'),ws=[];if(say&&!RM){say.innerHTML=say.innerHTML.split(/\s+/).map(function(w){return'<span>'+w+'</span>'}).join(' ');ws=$$('span',say)}
 function lit(){if(!ws.length)return;var r=say.getBoundingClientRect(),p=(innerHeight*.88-r.top)/(r.height+innerHeight*.28),n=p*ws.length;ws.forEach(function(w,i){w.style.setProperty('--o',i<n?1:.32)})}
-var Y=$('.yr div'),L=$$('.rooms li');function yr(){if(!Y)return;var c=L[0];L.forEach(function(l){if(l.getBoundingClientRect().top<innerHeight*.5)c=l});if(Y.textContent!=c.dataset.y){Y.textContent=c.dataset.y;Y.classList.remove('go');void Y.offsetWidth;Y.classList.add('go')}}
+var Y=$('.yr div'),L=$$('.rooms li');function yr(){if(!Y)return;var c=L[0];L.forEach(function(l){if(l.getBoundingClientRect().top<innerHeight*.62)c=l});if(Y.textContent!=c.dataset.y){Y.textContent=c.dataset.y;Y.classList.remove('go');void Y.offsetWidth;Y.classList.add('go')}}
 // sections slide over the one before; the door opens onto the room
 var S=RM?[]:$$('.stack>*'),door=RM?null:$('.door'),px=RM?[]:$$('.ph .im,.cta .im'),ph=RM?null:$('main>.ph:first-child'),vis=true;
 function size(){var h=innerHeight;S.forEach(function(e){e.style.setProperty('--st',Math.min(0,h-e.offsetHeight)+'px')})}
-function mv(){var h=innerHeight;S.forEach(function(e,i){var n=S[i+1];if(!n)return;var p=Math.max(0,Math.min(1,1-n.getBoundingClientRect().top/h));e.style.setProperty('--dim',(Math.max(0,p-.3)/.7*.6).toFixed(3))});
- if(door){var r=door.getBoundingClientRect(),q=Math.max(0,Math.min(1,-r.top/((r.height-h)*.82)));q=q*q*(3-2*q);var m=innerWidth<760;door.style.setProperty('--dx',(m?24:37)*(1-q)+'%');door.style.setProperty('--dt',(m?0:15)*(1-q)+'%');door.style.setProperty('--ds',1.18-.18*q);door.style.setProperty('--dc',Math.max(0,(q-.8)*5))}
+function mv(){var h=innerHeight;S.forEach(function(e,i){var n=S[i+1];if(!n)return;var p=Math.max(0,Math.min(1,1-n.getBoundingClientRect().top/h));e.style.setProperty('--shade',(Math.max(0,p-.3)/.7*.6).toFixed(3))});
+ if(door){var r=door.getBoundingClientRect(),t=Math.max(0,Math.min(1,-r.top/(r.height-h))),e=function(a,b){var x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x)},q=e(0,.4),f=e(.5,.88),m=innerWidth<760,D=door.style;D.setProperty('--dx',(m?24:35)*(1-q)+'%');D.setProperty('--dt',(m?0:15)*(1-q)+'%');D.setProperty('--ds',1.14-.14*q);D.setProperty('--df',100*(1-f)+'%');D.setProperty('--c1',Math.max(0,Math.min(1,(t-.3)*8))*(1-Math.min(1,f*3)));D.setProperty('--c2',Math.max(0,f*3-2))}
  px.forEach(function(e){var b=e.parentNode.getBoundingClientRect();if(b.bottom>0&&b.top<h)e.style.transform='translateY('+(-b.top/h*4).toFixed(2)+'%) scale(1.06)'});
  if(ph){var y=Math.min(1,scrollY/h);$('.w',ph).style.transform='translateY('+(-y*90)+'px)';$('.im',ph).style.transform='translateY('+(-y*3)+'%) scale('+(1+.06*y)+')'}
  if(H&&!RM){var a=scrollY<h*1.15;if(a!=vis){vis=a;$$('video',H).forEach(function(v){if(!a){v.dataset.on=v.paused?'':'1';v.pause()}else if(v.dataset.on&&!v.ended)v.play().catch(function(){})})}}}
